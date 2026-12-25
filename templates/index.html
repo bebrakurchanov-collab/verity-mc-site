@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VERITY • Minecraft Edition</title>
+  <style>
+    :root {
+      --bg: #121316;
+      --panel: #1d1f24;
+      --panel-2: #272a31;
+      --yellow: #f6e026;
+      --grass: #3f7d20;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --border: #3a3f4b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Courier New", monospace;
+      background:
+        linear-gradient(to bottom, rgba(10, 12, 18, 0.88), rgba(18, 19, 22, 0.96)),
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.02) 0px,
+          rgba(255, 255, 255, 0.02) 32px,
+          transparent 32px,
+          transparent 64px
+        );
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    header {
+      text-align: center;
+      padding: 40px 16px 24px;
+      border-bottom: 4px solid var(--grass);
+      background: #16181d;
+    }
+
+    h1 {
+      font-size: 2.6rem;
+      color: var(--yellow);
+      text-shadow: 4px 4px 0 #000;
+      letter-spacing: 6px;
+    }
+
+    .sub {
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: var(--text);
+      text-decoration: none;
+      padding: 8px 14px;
+      background: var(--panel-2);
+      border: 2px solid var(--border);
+      box-shadow: 0 4px 0 #000;
+    }
+
+    nav a:hover {
+      border-color: var(--yellow);
+      color: var(--yellow);
+    }
+
+    main {
+      max-width: 920px;
+      margin: 28px auto;
+      padding: 0 16px 48px;
+      display: grid;
+      gap: 28px;
+    }
+
+    .box {
+      background: var(--panel);
+      border: 3px solid var(--border);
+      box-shadow: 0 6px 0 #000;
+      padding: 20px;
+    }
+
+    h2 {
+      color: var(--yellow);
+      margin-bottom: 14px;
+      font-size: 1.35rem;
+    }
+
+    .face-bar {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .face-btn {
+      padding: 8px 12px;
+      background: var(--panel-2);
+      color: var(--text);
+      border: 2px solid var(--border);
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .face-btn.active {
+      background: var(--yellow);
+      color: #000;
+      border-color: #000;
+      font-weight: bold;
+    }
+
+    .chat-log {
+      height: 360px;
+      overflow-y: auto;
+      background: #0d0e11;
+      border: 2px solid #000;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .msg {
+      padding: 10px 12px;
+      max-width: 82%;
+      white-space: pre-wrap;
+      border: 2px solid #000;
+    }
+
+    .user {
+      align-self: flex-end;
+      background: #27384a;
+    }
+
+    .bot {
+      align-self: flex-start;
+      background: #2b2710;
+      border-color: var(--yellow);
+    }
+
+    .sys {
+      align-self: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      border: none;
+      background: transparent;
+    }
+
+    form {
+      display: flex;
+      gap: 10px;
+    }
+
+    input {
+      flex: 1;
+      padding: 12px;
+      background: #0d0e11;
+      color: var(--text);
+      border: 2px solid var(--border);
+      font-family: inherit;
+    }
+
+    button.send {
+      padding: 12px 18px;
+      background: var(--grass);
+      color: #fff;
+      border: 2px solid #000;
+      box-shadow: 0 4px 0 #000;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: bold;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--panel-2);
+      border: 2px solid #000;
+      padding: 14px;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .art {
+      background: #0d0e11;
+      border: 2px solid var(--border);
+      overflow: hidden;
+    }
+
+    .art img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .art-meta {
+      padding: 10px;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>VERITY</h1>
+    <p class="sub">Жёлтый шар из модов Minecraft • Знает всё (особенно лишнее)</p>
+    <nav>
+      <a href="#chat">Чат</a>
+      <a href="#info">Инфо</a>
+      <a href="#fanarts">Фан-арты</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="chat" class="box">
+      <h2>Чат с Верити</h2>
+      <div class="face-bar">
+        <span>Режим лица:</span>
+        <button type="button" class="face-btn active" data-mode="smile">:) Спокойный</button>
+        <button type="button" class="face-btn" data-mode="teeth">😬 Зубастый</button>
+      </div>
+      <div id="chatLog" class="chat-log">
+        <div class="msg sys">Верити загрузился в чанке...</div>
+        <div class="msg bot">Привет. Я просто жёлтый шарик. Но я знаю, что у тебя в сундуке.</div>
+      </div>
+      <form id="chatForm">
+        <input id="chatInput" placeholder="Спроси Верити о чём угодно..." autocomplete="off" required />
+        <button class="send" id="sendBtn" type="submit">Спросить</button>
+      </form>
+    </section>
+
+    <section id="info" class="box">
+      <h2>О Верити</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>Кто это</h3>
+          <p>Мемный шар-смайлик из Minecraft-модов и нарезок: днём безобидный кругляш, ночью — улыбка с зубами.</p>
+        </div>
+        <div class="card">
+          <h3>Почему всё знает</h3>
+          <p>Потому что это рофло-сайт с ИИ: он всё равно приплетёт ответ к твоему миру, сиду или привычкам.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="fanarts" class="box">
+      <h2>Фан-арты</h2>
+      <div id="gallery" class="gallery"></div>
+    </section>
+  </main>
+
+  <script>
+    const sessionId = "mc_" + Math.random().toString(36).slice(2, 10);
+    let faceMode = "smile";
+
+    const chatLog = document.getElementById("chatLog");
+    const chatForm = document.getElementById("chatForm");
+    const chatInput = document.getElementById("chatInput");
+    const sendBtn = document.getElementById("sendBtn");
+    const gallery = document.getElementById("gallery");
+
+    document.querySelectorAll(".face-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        faceMode = btn.dataset.mode;
+        document.querySelectorAll(".face-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        addMsg(`Лицо переключено: ${btn.textContent}`, "sys");
+      });
+    });
+
+    function addMsg(text, cls) {
+      const div = document.createElement("div");
+      div.className = "msg " + cls;
+      div.textContent = text;
+      chatLog.appendChild(div);
+      chatLog.scrollTop = chatLog.scrollHeight;
+    }
+
+    chatForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const text = chatInput.value.trim();
+      if (!text) return;
+      chatInput.value = "";
+      addMsg(text, "user");
+      sendBtn.disabled = true;
+
+      try {
+        const res = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ session_id: sessionId, message: text, face_mode: faceMode }),
+        });
+        const data = await res.json();
+        addMsg(res.ok ? data.reply : `Ошибка: ${data.detail}`, res.ok ? "bot" : "sys");
+      } catch {
+        addMsg("Чанк отвалился, попробуй ещё раз.", "sys");
+      } finally {
+        sendBtn.disabled = false;
+      }
+    });
+
+    async function loadFanarts() {
+      const res = await fetch("/api/fanarts");
+      const items = await res.json();
+      gallery.innerHTML = items.length
+        ? items.map((item) => `
+            <div class="art">
+              <img src="${item.url}" alt="${item.title}" />
+              <div class="art-meta">
+                <div><strong>${item.title}</strong></div>
+                <div style="color: var(--muted);">${item.author}</div>
+              </div>
+            </div>
+          `).join("")
+        : "<p>Положи картинки в static/fanarts/ — и они появятся здесь.</p>";
+    }
+
+    loadFanarts();
+  </script>
+</body>
+</html>
