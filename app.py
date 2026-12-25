@@ -13,10 +13,10 @@ if not GEMINI_API_KEY:
     raise ValueError("Не задана переменная окружения GEMINI_API_KEY")
 
 MODELS = [
-    "gemini-4-hydrogen",
-    "gemini-3.8-flash",
     "gemini-3.5-flash-lite",
     "gemini-3.5-flash",
+    "gemini-3.8-flash",
+    "gemini-4-hydrogen",
 ]
 PER_MODEL_TIMEOUT = 25.0
 
